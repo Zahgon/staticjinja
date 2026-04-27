@@ -25,8 +25,7 @@ def watch(path: str | Path, handler) -> None:
     # let the user just deal with events
     @functools.wraps(handler)
     def wrapper(self, event):
-        if not event.is_directory:
-            return handler(event.event_type, event.src_path)
+        pass
 
     attrs = {"on_any_event": wrapper}
     EventHandler = type("EventHandler", (FileSystemEventHandler,), attrs)

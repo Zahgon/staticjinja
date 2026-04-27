@@ -232,28 +232,23 @@ class Site:
 
     @property
     def template_names(self) -> list[str]:
-        return self.env.list_templates(filter_func=self.is_template)
+        pass
 
     @property
     def templates(self) -> t.Iterator[Template]:
         """Generator for templates."""
-        for template_name in self.template_names:
-            yield self.get_template(template_name)
+        pass
 
     @property
     def static_names(self) -> list[str]:
-        return self.env.list_templates(filter_func=self.is_static)
+        pass
 
     def get_template(self, template_name: FilePath) -> Template:
         """Get a :class:`jinja2.Template` from the environment.
 
         :param template_name: A string representing the name of the template.
         """
-        template_name = Path(template_name).as_posix()
-        try:
-            return self.env.get_template(template_name)
-        except UnicodeDecodeError as e:
-            raise UnicodeError("Unable to decode %s: %s" % (template_name, e))
+        pass
 
     def get_context(self, template: Template) -> Context:
         """Get the context for a template.
@@ -304,8 +299,7 @@ class Site:
         :param filename: A PathLike name of the file to check.
 
         """
-        path = Path(filename).as_posix()
-        return any(path.startswith(Path(sp).as_posix()) for sp in self.staticpaths)
+        pass
 
     def is_partial(self, filename: FilePath) -> bool:
         """Check if a file is partial. Partial files are not
@@ -316,7 +310,7 @@ class Site:
 
         :param filename: A PathLike name of the file to check
         """
-        return any(part.startswith("_") for part in Path(filename).parts)
+        pass
 
     def is_ignored(self, filename: FilePath) -> bool:
         """Check if a file is an ignored. Ignored files are
@@ -327,7 +321,7 @@ class Site:
 
         :param filename: A PathLike name of the file to check
         """
-        return any(part.startswith(".") for part in Path(filename).parts)
+        pass
 
     def is_template(self, filename: FilePath) -> bool:
         """Check if a file is a template.
@@ -337,13 +331,7 @@ class Site:
 
         :param filename: A PathLike name of the file to check
         """
-        if self.is_partial(filename):
-            return False
-        if self.is_ignored(filename):
-            return False
-        if self.is_static(filename):
-            return False
-        return True
+        pass
 
     def render_template(
         self,
@@ -418,14 +406,7 @@ class Site:
         :param filename: the name of the file to find dependents of
         :return: list of filenames of dependents.
         """
-        if self.is_partial(filename):
-            return self.template_names
-        elif self.is_template(filename):
-            return [filename]
-        elif self.is_static(filename):
-            return [filename]
-        else:
-            return []
+        pass
 
     def render(self, use_reloader: bool = False) -> None:
         """Generate the site.

@@ -30,7 +30,7 @@ class Reloader:
 
     @property
     def searchpath(self) -> FilePath:
-        return self.site.searchpath
+        pass
 
     def should_handle(self, event_type: str, filename: FilePath) -> bool:
         """Check if an event should be handled.
@@ -42,7 +42,7 @@ class Reloader:
 
         :param filename: the path to the file that triggered the event.
         """
-        return event_type in ("modified", "created") and Path(filename).is_file()
+        pass
 
     def event_handler(self, event_type: str, src_path: FilePath) -> None:
         """Re-render templates if they are modified.
@@ -51,19 +51,7 @@ class Reloader:
 
         :param src_path: the absolute path to the file that triggered the event.
         """
-        if not self.should_handle(event_type, src_path):
-            return
-        filename = Path(src_path).relative_to(self.searchpath)
-        logger.info("%s %s", event_type, filename)
-        for f in self.site.get_dependents(filename):
-            if self.site.is_static(f):
-                self.site.copy_static([f])
-            elif self.site.is_template(f):
-                try:
-                    t = self.site.get_template(f)
-                    self.site.render_template(t)
-                except TemplateError as e:
-                    logger.error("Template error in %s: %s", f, e)
+        pass
 
     def watch(self) -> None:
         """Watch and reload modified templates."""
